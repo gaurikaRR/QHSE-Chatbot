@@ -1,0 +1,22 @@
+HSE TEAM DIRECTORY (INTERNAL)
+Classification: Internal Use Only — HSE Department
+
+Name: Layla Hussain
+Role: HSE Manager
+Email: layla.hussain@company.com
+Direct Line: +971-4-555-0142
+Responsibilities: Safety audits, incident investigation oversight, regulatory compliance, HSE training program.
+
+Name: Yousef Abdullah
+Role: HSE Officer
+Email: yousef.abdullah@company.com
+Direct Line: +971-4-555-0143
+Responsibilities: Site inspections, toolbox talk delivery, PPE compliance monitoring.
+
+Name: Mariam Khalfan
+Role: QHSE Compliance Officer
+Email: mariam.khalfan@company.com
+Direct Line: +971-4-555-0144
+Responsibilities: Regulatory filings, certification renewals, compliance log maintenance.
+
+Escalation path for incidents: Site Supervisor -> HSE Officer -> HSE Manager -> Admin (for confidential investigations).

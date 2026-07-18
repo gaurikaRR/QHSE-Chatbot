@@ -1,0 +1,19 @@
+SUPPLY CHAIN SAFETY DATA SUMMARY
+Reporting Period: Q2 2026
+Classification: Internal Use Only — Procurement Department
+
+Active Vendor Safety Status:
+- Gulf Marine Supplies LLC: Compliant, low risk (see vendor_safety_certification_GMS-2026)
+- Al Bahar Industrial Equipment: Compliant, ISO 45001 certificate renewal due 2026-08-01 — flagged for follow-up
+- Falcon Marine Spares Trading: Non-compliant — hazardous goods transport permit expired 2026-03-01, currently SUSPENDED from new orders pending renewal
+
+Transport & Logistics Safety:
+- 2 of 14 active freight vendors flagged for incomplete dangerous-goods documentation on recent shipments (Q2)
+- All hazardous material shipments (fuel additives, solvents) confirmed routed through Civil-Defence-approved carriers only
+
+Procurement Risk Actions:
+1. Hold all new purchase orders to Falcon Marine Spares Trading until permit renewal is confirmed.
+2. Request updated ISO 45001 certificate from Al Bahar Industrial Equipment before 2026-08-01.
+3. Tighten dangerous-goods documentation checks at goods-receipt stage for the 2 flagged freight vendors.
+
+Prepared by: Procurement Safety Coordinator. Distribution: Procurement Department only.

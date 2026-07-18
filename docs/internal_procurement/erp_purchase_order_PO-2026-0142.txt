@@ -1,0 +1,31 @@
+PURCHASE ORDER
+Document No: PO-2026-0142
+Order Date: 2026-05-12
+Business Partner: Gulf Marine Supplies LLC
+Warehouse: Main Warehouse - Dubai
+Currency: AED
+Payment Terms: Net 30
+
+Line Items:
+1. Product: Safety Harness Type A (SKU: PPE-HAR-001)
+   Quantity Ordered: 50
+   Unit Price: 185.00 AED
+   Line Total: 9,250.00 AED
+
+2. Product: Fire Extinguisher 9kg ABC (SKU: FIR-EXT-009)
+   Quantity Ordered: 20
+   Unit Price: 320.00 AED
+   Line Total: 6,400.00 AED
+
+3. Product: Industrial Ear Protection (SKU: PPE-EAR-014)
+   Quantity Ordered: 100
+   Unit Price: 22.50 AED
+   Line Total: 2,250.00 AED
+
+Subtotal: 17,900.00 AED
+Tax (5% VAT): 895.00 AED
+Total Amount: 18,795.00 AED
+
+Status: Completed
+Approved By: Procurement Manager, QHSE Department
+Notes: Items required for Q3 safety stock replenishment across fleet vessels.

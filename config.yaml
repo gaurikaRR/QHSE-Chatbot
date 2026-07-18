@@ -1,0 +1,53 @@
+# Non-secret, client-tunable settings.
+# Secrets (API keys, DB passwords) stay in .env — never put them here.
+# Override any value at runtime with an env var named CONFIG_<UPPER_SNAKE_KEY>,
+# e.g. CONFIG_DOCS_FOLDER=/srv/client_docs overrides docs_folder below.
+
+docs_folder: docs
+table_name: document_chunks
+
+# Which AI provider/model the bot uses. Change these three lines to switch
+# vendors entirely (e.g. from Gemini to OpenAI) — no code changes needed.
+#   llm_provider options: gemini | openai
+#   api_key_env: the name of the variable in .env that holds THIS provider's key
+#     (so .env can hold multiple providers' keys side by side, e.g.
+#      GEMINI_API_KEY=... and OPENAI_API_KEY=..., and this just picks one)
+llm_provider: gemini
+api_key_env: GEMINI_API_KEY
+embedding_model: gemini-embedding-001
+embedding_dimensions: 768
+chat_model: gemini-2.5-flash
+
+# --- OpenAI example (uncomment/edit and switch llm_provider above to use) ---
+# llm_provider: openai
+# api_key_env: OPENAI_API_KEY
+# embedding_model: text-embedding-3-small
+# embedding_dimensions: 768
+# chat_model: gpt-4o-mini
+
+chunk_size: 500          # words per chunk
+chunk_overlap: 50        # words shared between consecutive chunks
+top_k: 4                 # chunks retrieved per question
+similarity_threshold: 0.35  # minimum relevance score (0–1); chunks below this are discarded
+
+max_retries: 3
+retry_base_delay: 2      # seconds
+
+
+server_host: 0.0.0.0
+server_port: 8000
+
+# ---------- Role-Based Access Control ----------
+# Roles and their access-tier permissions are NOT configured here — they
+# live in the database (ad_role / ad_user / ad_user_roles /
+# ad_role_access_level tables), so an admin can manage them via SQL or
+# pgAdmin without touching this file or redeploying. See schema.sql.
+#
+# Documents are still classified into tiers by which top-level subfolder
+# of docs_folder they live in (docs/<tier>/...); a file placed directly
+# in docs_folder's root (no subfolder) defaults to "public". Valid tier
+# names are whatever access_level values exist in ad_role_access_level.
+
+# Name of the env var in .env holding the secret used to sign login tokens.
+jwt_secret_env: JWT_SECRET
+jwt_expiry_minutes: 480

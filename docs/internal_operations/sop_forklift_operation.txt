@@ -1,0 +1,28 @@
+STANDARD OPERATING PROCEDURE
+SOP Reference: SOP-OPS-007
+Title: Safe Operation of Warehouse Forklifts
+Classification: Internal Use Only — Operations Department
+Revision: 3.1, effective 2026-02-01
+
+1. Purpose
+This SOP defines the safe operating procedure for counterbalance forklifts within warehouse premises.
+
+2. Pre-Use Checks
+- Inspect tires, forks, and hydraulic lines for visible damage.
+- Test horn, lights, and reverse alarm before each shift.
+- Confirm fire extinguisher is mounted and inspection tag is current.
+
+3. Operating Rules
+- Maximum speed within warehouse: 8 km/h.
+- Forks must be lowered to ground level when the vehicle is unattended.
+- Loads must not exceed the rated capacity stated on the forklift data plate.
+- Pedestrian right-of-way must be observed at all blind corners; use horn signal.
+
+4. Shutdown Procedure
+- Lower forks fully, apply parking brake, switch off ignition, remove key.
+- Log any faults observed during the shift in the Equipment Fault Log.
+
+5. Authorized Personnel
+Only operators holding a valid internal forklift certification may operate this equipment.
+
+Distribution: Operations Team, Warehouse Supervisors. Not for external distribution.

@@ -1,0 +1,22 @@
+# Credentials — never commit these
+.env
+.env.backup
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Misc
+Output/
+exe_test/
+chunks.json
+run.log
+*.rar
+*.zip

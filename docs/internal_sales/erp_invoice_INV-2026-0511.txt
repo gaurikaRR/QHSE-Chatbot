@@ -1,0 +1,21 @@
+SALES INVOICE
+Invoice No: INV-2026-0511
+Invoice Date: 2026-06-05
+Related Sales Order: SO-2026-0387
+Customer: Al Falah Shipping & Logistics
+Bill-To Address: Port Rashid Business Center, Dubai, UAE
+
+Line Items:
+1. Marine Diesel Filter Set x30 @ 410.00 AED = 12,300.00 AED
+2. Hydraulic Hose 25m x12 @ 540.00 AED = 6,480.00 AED
+
+Subtotal: 18,780.00 AED
+VAT (5%): 939.00 AED
+Total Due: 19,719.00 AED
+
+Payment Status: Paid
+Payment Date: 2026-06-18
+Payment Method: Bank Transfer
+Payment Terms: Net 15
+
+Notes: Payment received in full, no outstanding balance on this invoice.

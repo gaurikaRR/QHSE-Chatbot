@@ -1,0 +1,24 @@
+EQUIPMENT MAINTENANCE & FAULT LOG
+Period: May 2026
+Site: Main Warehouse - Dubai
+Classification: Internal Use Only — Operations Department
+
+Equipment ID: FLT-003 (Forklift, Toyota 2.5T)
+- 2026-05-04: Routine service completed, hydraulic fluid topped up.
+- 2026-05-19: Operator reported reverse alarm intermittent fault. Repaired same day.
+
+Equipment ID: FLT-006 (Forklift, Toyota 2.5T)
+- 2026-05-11: Tire wear noted during pre-use check, scheduled for replacement.
+- 2026-05-22: Tires replaced, unit returned to service.
+
+Equipment ID: COMP-001 (Air Compressor, 75kW)
+- 2026-05-08: Scheduled filter replacement performed.
+- 2026-05-30: Pressure relief valve tested, within spec.
+
+Equipment ID: GEN-002 (Backup Generator, 150kVA)
+- 2026-05-15: Monthly load test performed successfully, 45 minutes runtime, no faults.
+
+Open Items Carried Forward:
+- FLT-006: Confirm tire replacement invoice logged with Procurement for warranty tracking.
+
+Logged by: Operations Team Lead. Distribution: Operations Department only.

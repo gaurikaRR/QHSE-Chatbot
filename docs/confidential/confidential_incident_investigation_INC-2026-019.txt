@@ -1,0 +1,42 @@
+CONFIDENTIAL INCIDENT INVESTIGATION REPORT
+Related Incident: INC-2026-019
+Classification: CONFIDENTIAL — Admin / Executive Access Only
+Prepared by: External Independent Investigator (engaged by senior management)
+Date: 2026-06-10
+
+This report contains personnel-identifiable information, disciplinary recommendations,
+and legal risk assessment. Distribution is restricted to senior management and the
+designated admin role only. Do not distribute to department-level staff.
+
+Personnel Involved:
+- Employee ID 4471 (Warehouse Operator, 2.3 years tenure) — sustained the laceration injury.
+- Employee ID 3309 (Shift Supervisor) — responsible for shift handover briefing where the
+  pallet inspection step was skipped.
+
+Investigation Findings:
+- Confirmed that Employee 3309 had, on two prior occasions in the preceding 6 months,
+  been informally reminded about enforcing the pallet inspection checklist during peak
+  shifts, with no formal written warning issued at the time.
+- Review of shift records indicates inspection step compliance dropped to approximately
+  61% during high-volume periods over the past quarter, a pattern not previously escalated
+  to senior management.
+
+Disciplinary Recommendation:
+- Issue a formal written warning to Employee 3309 regarding supervisory enforcement
+  failures, to be placed on file with HR.
+- No disciplinary action recommended for Employee 4471; injury resulted from a systemic
+  process gap rather than individual negligence.
+
+Legal & Liability Exposure Assessment:
+- Estimated low-to-moderate liability exposure given injury severity (minor LTI, 1 day
+  lost time) and prompt first-aid response.
+- Recommend proactive disclosure to insurer as a precaution given the identified pattern
+  of checklist non-compliance, to preserve coverage standing.
+- No external regulatory reporting obligation triggered under current incident severity
+  thresholds; legal counsel concurs this remains an internally-managed matter.
+
+Financial Note:
+- Estimated total cost of incident (medical, lost time, investigation): AED 8,400.
+
+This document must not be shared outside the admin role. Unauthorized disclosure of the
+personnel and legal content herein may create HR and legal exposure for the company.

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QHSE Chatbot Setup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-900 text-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-gray-800 p-8 rounded-lg shadow-xl max-w-md w-full border border-gray-700">
+        <h2 class="text-2xl font-bold mb-2 text-center text-blue-400">QHSE Assistant Setup</h2>
+        <p class="text-gray-400 text-sm text-center mb-6">One-time configuration — enter your database and API details below.</p>
+
+        <div id="setupFormSpace">
+            <form id="setupForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-300">PostgreSQL Connection URL</label>
+                    <input type="text" id="dbUrl" required placeholder="postgresql://user:password@localhost:5432/dbname"
+                        class="w-full p-2.5 rounded bg-gray-700 border border-gray-600 focus:border-blue-500 focus:outline-none text-sm">
+                    <p class="text-xs text-gray-500 mt-1">Ask your IT team for this. Format: postgresql://username:password@host:5432/database_name</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-300">Gemini API Key</label>
+                    <input type="password" id="apiKey" required placeholder="AIzaSy..."
+                        class="w-full p-2.5 rounded bg-gray-700 border border-gray-600 focus:border-blue-500 focus:outline-none text-sm">
+                    <p class="text-xs text-gray-500 mt-1">Get this from Google AI Studio. Starts with "AIza..."</p>
+                </div>
+
+                <div class="flex space-x-3 pt-2">
+                    <button type="button" id="btnTest"
+                        class="w-1/3 bg-gray-700 hover:bg-gray-600 transition font-semibold py-2 px-4 rounded text-sm text-gray-200">
+                        Test Connection
+                    </button>
+                    <button type="submit" id="btnSave"
+                        class="w-2/3 bg-blue-600 hover:bg-blue-500 transition font-bold py-2 px-4 rounded text-sm text-white disabled:opacity-50">
+                        Save & Launch
+                    </button>
+                </div>
+            </form>
+            <p id="statusMsg" class="text-sm mt-4 text-center font-semibold"></p>
+        </div>
+
+        <div id="successMessage" class="hidden text-center space-y-4">
+            <div class="text-green-400 text-5xl">✅</div>
+            <h3 class="text-xl font-bold text-green-400">Setup Complete!</h3>
+            <p class="text-sm text-gray-300">Your database is connected and ready to use.</p>
+            <a href="/" class="block w-full bg-blue-600 hover:bg-blue-500 transition font-bold py-3 px-4 rounded text-sm text-white text-center mt-2">
+                Open QHSE Chatbot →
+            </a>
+        </div>
+
+        <div id="errorMessage" class="hidden text-center space-y-3">
+            <div class="text-red-400 text-4xl">❌</div>
+            <h3 class="text-xl font-bold text-red-400">Setup Failed</h3>
+            <p id="errorDetail" class="text-sm text-gray-300"></p>
+            <button onclick="resetForm()" class="mt-2 bg-gray-700 hover:bg-gray-600 text-sm font-semibold py-2 px-6 rounded">Try Again</button>
+        </div>
+    </div>
+
+    <script>
+        const dbUrlInput = document.getElementById('dbUrl');
+        const apiKeyInput = document.getElementById('apiKey');
+        const statusMsg = document.getElementById('statusMsg');
+
+        document.getElementById('btnTest').addEventListener('click', async () => {
+            statusMsg.className = "text-sm mt-4 text-center text-yellow-400";
+            statusMsg.innerText = "Testing connection...";
+            try {
+                const res = await fetch('/api/setup/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ database_url: dbUrlInput.value })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    statusMsg.className = "text-sm mt-4 text-center text-green-400";
+                    statusMsg.innerText = "✅ Connection successful!";
+                } else {
+                    statusMsg.className = "text-sm mt-4 text-center text-red-400";
+                    statusMsg.innerText = `❌ ${data.error}`;
+                }
+            } catch (err) {
+                statusMsg.className = "text-sm mt-4 text-center text-red-400";
+                statusMsg.innerText = "❌ Network error — is the server running?";
+            }
+        });
+
+        document.getElementById('setupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btnSave = document.getElementById('btnSave');
+            btnSave.disabled = true;
+            btnSave.innerText = "Saving...";
+            statusMsg.innerText = "";
+
+            try {
+                // Step 1: Save credentials
+                const res = await fetch('/api/setup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        database_url: dbUrlInput.value,
+                        gemini_api_key: apiKeyInput.value
+                    })
+                });
+                const data = await res.json();
+                if (data.status !== "ok") throw new Error(data.detail || "Save failed");
+
+                // Step 2: Run schema (creates all tables)
+                btnSave.innerText = "Setting up database...";
+                const schemaRes = await fetch('/api/setup/schema', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ database_url: dbUrlInput.value })
+                });
+                const schemaData = await schemaRes.json();
+                if (!schemaData.ok) throw new Error(schemaData.error || "Schema setup failed");
+
+                // Show success and redirect
+                document.getElementById('setupFormSpace').classList.add('hidden');
+                document.getElementById('successMessage').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('progressBar').style.width = '100%';
+                }, 50);
+                setTimeout(() => { window.location.href = '/'; }, 3200);
+
+            } catch (err) {
+                document.getElementById('setupFormSpace').classList.add('hidden');
+                document.getElementById('errorDetail').innerText = err.message;
+                document.getElementById('errorMessage').classList.remove('hidden');
+            }
+        });
+
+        function resetForm() {
+            document.getElementById('errorMessage').classList.add('hidden');
+            document.getElementById('setupFormSpace').classList.remove('hidden');
+            document.getElementById('btnSave').disabled = false;
+            document.getElementById('btnSave').innerText = "Save & Launch";
+        }
+    </script>
+</body>
+</html>

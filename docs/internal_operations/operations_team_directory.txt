@@ -1,0 +1,26 @@
+OPERATIONS TEAM DIRECTORY (INTERNAL)
+Classification: Internal Use Only — Operations Department
+
+Name: Khalid Hassan
+Role: Shift Supervisor
+Email: khalid.hassan@company.com
+Direct Line: +971-4-555-0151
+Shift: Day shift, Main Warehouse - Dubai
+
+Name: Rashid Al-Marri
+Role: Warehouse Operator
+Email: rashid.almarri@company.com
+Direct Line: +971-4-555-0152
+Shift: Day shift, Main Warehouse - Dubai
+
+Name: Salim Nasser
+Role: Forklift Operator (Certified)
+Email: salim.nasser@company.com
+Direct Line: +971-4-555-0153
+Shift: Night shift, Main Warehouse - Dubai
+
+Name: Imran Qureshi
+Role: Operations Team Lead
+Email: imran.qureshi@company.com
+Direct Line: +971-4-555-0154
+Responsibilities: Equipment maintenance scheduling, SOP enforcement, shift handover coordination.

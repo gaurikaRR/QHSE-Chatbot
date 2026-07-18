@@ -1,0 +1,24 @@
+INTERNAL SAFETY AUDIT REPORT
+Audit Reference: AUD-2026-014
+Audit Date: 2026-04-22
+Site: Main Warehouse - Dubai
+Lead Auditor: HSE Manager, Internal QHSE Team
+Classification: Internal Use Only
+
+Scope: Annual internal audit of warehouse handling procedures, PPE compliance, and emergency preparedness.
+
+Findings:
+1. Non-Conformity (Minor): 3 of 40 staff observed without correct ear protection in the high-noise compressor area.
+2. Non-Conformity (Minor): Fire extinguisher inspection tags overdue by 12 days in Bay 4.
+3. Observation: Emergency assembly point signage faded and recommended for replacement.
+4. Positive Finding: Forklift pre-use checklist compliance at 98%, above target of 95%.
+
+Corrective Actions:
+- Re-issue ear protection briefing to compressor area staff by 2026-05-05.
+- Complete overdue fire extinguisher inspections within 5 working days.
+- Replace assembly point signage within 30 days.
+
+Overall Audit Result: Satisfactory with Minor Non-Conformities
+Next Scheduled Audit: 2027-04-22
+
+Distribution: HSE Manager, Site Operations Manager, QHSE Department. Not for external or client distribution.

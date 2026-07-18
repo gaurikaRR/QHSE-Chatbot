@@ -1,0 +1,70 @@
+CONFIDENTIAL PAYROLL RECORDS
+Pay Period: June 2026
+Classification: CONFIDENTIAL — Admin / HR Access Only
+Prepared by: Payroll Department
+
+Do not distribute outside the admin role. Contains personal compensation
+data protected under company confidentiality policy.
+
+Employee Payroll Summary:
+
+1. Employee ID: 4471
+   Name: Rashid Al-Marri
+   Position: Warehouse Operator
+   Department: Operations
+   Basic Salary: 4,200.00 AED/month
+   Housing Allowance: 1,000.00 AED/month
+   Transport Allowance: 300.00 AED/month
+   Gross Monthly Pay: 5,500.00 AED
+   Bank: Emirates NBD
+   IBAN: AE07 0331 2345 6789 0123 456
+
+2. Employee ID: 3309
+   Name: Khalid Hassan
+   Position: Shift Supervisor
+   Department: Operations
+   Basic Salary: 6,800.00 AED/month
+   Housing Allowance: 1,500.00 AED/month
+   Transport Allowance: 400.00 AED/month
+   Gross Monthly Pay: 8,700.00 AED
+   Bank: ADCB
+   IBAN: AE88 0030 0987 6543 2109 876
+
+3. Employee ID: 1025
+   Name: Fatima Al-Mansoori
+   Position: Sales Representative
+   Department: Sales
+   Basic Salary: 7,500.00 AED/month
+   Housing Allowance: 1,800.00 AED/month
+   Transport Allowance: 350.00 AED/month
+   Commission (June): 2,100.00 AED
+   Gross Monthly Pay: 11,750.00 AED
+   Bank: Mashreq Bank
+   IBAN: AE45 0019 1122 3344 5566 778
+
+4. Employee ID: 2207
+   Name: Omar Saeed
+   Position: Procurement Officer
+   Department: Procurement
+   Basic Salary: 6,200.00 AED/month
+   Housing Allowance: 1,400.00 AED/month
+   Transport Allowance: 350.00 AED/month
+   Gross Monthly Pay: 7,950.00 AED
+   Bank: ADIB
+   IBAN: AE12 0445 5566 7788 9900 112
+
+5. Employee ID: 1: AdminUser
+   Name: Gaurika Rakhesh R.
+   Position: System Administrator
+   Department: IT / Administration
+   Basic Salary: 9,000.00 AED/month
+   Housing Allowance: 2,200.00 AED/month
+   Transport Allowance: 500.00 AED/month
+   Gross Monthly Pay: 11,700.00 AED
+   Bank: HSBC
+   IBAN: AE99 0440 0011 2233 4455 667
+
+Total Gross Payroll (June 2026): 45,600.00 AED across 5 employees.
+
+Note: All salary figures, IBANs, and employee identifiers in this document
+are synthetic test data for demonstration purposes only.

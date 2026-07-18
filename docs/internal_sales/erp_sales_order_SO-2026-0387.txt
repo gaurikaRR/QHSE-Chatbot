@@ -1,0 +1,28 @@
+SALES ORDER
+Document No: SO-2026-0387
+Order Date: 2026-06-02
+Business Partner (Customer): Al Falah Shipping & Logistics
+Sales Representative: Fatima Al-Mansoori
+Currency: AED
+Delivery Terms: FOB Jebel Ali Port
+
+Line Items:
+1. Product: Marine Diesel Filter Set (SKU: ENG-FLT-220)
+   Quantity: 30
+   Unit Price: 410.00 AED
+   Line Total: 12,300.00 AED
+
+2. Product: Hydraulic Hose 25m (SKU: HYD-HSE-025)
+   Quantity: 12
+   Unit Price: 540.00 AED
+   Line Total: 6,480.00 AED
+
+Subtotal: 18,780.00 AED
+Tax (5% VAT): 939.00 AED
+Total Amount: 19,719.00 AED
+
+Order Status: Shipped
+Shipment Date: 2026-06-05
+Invoice Reference: INV-2026-0511
+
+Notes: Customer requested expedited handling due to scheduled dry-dock maintenance window.

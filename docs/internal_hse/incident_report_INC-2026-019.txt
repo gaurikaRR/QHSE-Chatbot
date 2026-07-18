@@ -1,0 +1,23 @@
+INCIDENT REPORT
+Incident Reference: INC-2026-019
+Date of Incident: 2026-05-30
+Location: Loading Bay 2, Main Warehouse - Dubai
+Classification: Internal Use Only — HSE Department
+
+Incident Type: Minor Lost Time Injury (LTI)
+Description: A warehouse operator sustained a minor laceration to the left hand while manually handling a pallet with a damaged metal strap. First aid was administered on site; the employee was referred to the company clinic for a tetanus check and returned to light duty the following day.
+
+Root Cause Analysis:
+- Immediate cause: Sharp edge on damaged pallet strapping not identified before handling.
+- Contributing factor: Pre-use pallet inspection step was skipped during a high-volume shift.
+- Underlying cause: Pallet inspection checklist not consistently enforced during peak periods.
+
+Corrective and Preventive Actions:
+1. Reinforce mandatory pallet inspection step in shift handover briefings.
+2. Add a supervisor spot-check for pallet integrity during peak shifts.
+3. Review and reissue cut-resistant glove guidance to all loading bay staff.
+
+Lost Time: 1 day (light duty)
+Reportable Status: Recorded internally; not classified as a reportable incident under current regulatory thresholds.
+
+Distribution restricted to HSE Manager, Site Supervisor, and QHSE Department.

@@ -1,0 +1,26 @@
+SAFETY DATA SHEET (CLIENT-FACING)
+Product Line: Marine Hydraulic Fluid HF-220
+Document Reference: SDS-PUB-014
+Revision Date: 2026-03-01
+
+Section 1: Identification
+Product Name: Marine Hydraulic Fluid HF-220
+Recommended Use: Hydraulic systems on commercial marine vessels
+Supplier: Gulf Marine Supplies LLC, Dubai, UAE
+
+Section 2: Hazard Overview
+Classification: Slightly hazardous if ingested. Not classified as flammable under normal storage conditions.
+Signal Word: Caution
+
+Section 3: Handling and Storage
+Store in a cool, dry, well-ventilated area away from direct sunlight. Keep containers tightly sealed when not in use.
+
+Section 4: First-Aid Measures
+- Eye contact: Rinse thoroughly with clean water for at least 15 minutes.
+- Skin contact: Wash with soap and water.
+- Inhalation: Move to fresh air; seek medical attention if discomfort persists.
+
+Section 5: General Company Overview
+Our company is committed to providing safe, reliable marine supply products across the GCC region, backed by ISO 9001 and ISO 14001 certified processes.
+
+This document is intended for general distribution to clients and partners and contains no confidential business information.

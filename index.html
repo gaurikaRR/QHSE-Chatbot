@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QHSE Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:#0a1412;
+    font-family:'Hanken Grotesk',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  @keyframes qhseRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes qhseDot{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+  @keyframes floatA{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(40px,-30px,0) scale(1.08)}}
+  @keyframes floatB{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-50px,40px,0) scale(.94)}}
+  @keyframes floatC{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(20px,25px,0)}}
+  @keyframes gridDrift{from{background-position:0 0}to{background-position:0 64px}}
+  @keyframes ringSpin{from{transform:rotateZ(0deg) rotateX(55deg)}to{transform:rotateZ(360deg) rotateX(55deg)}}
+  @keyframes ringSpinRev{from{transform:rotateZ(360deg) rotateX(55deg)}to{transform:rotateZ(0deg) rotateX(55deg)}}
+  @keyframes glowPulse{0%,100%{opacity:.55}50%{opacity:1}}
+  @keyframes grainShift{0%{transform:translate(0,0)}10%{transform:translate(-2%,-4%)}20%{transform:translate(-6%,2%)}30%{transform:translate(2%,-6%)}40%{transform:translate(-4%,6%)}50%{transform:translate(-6%,-2%)}60%{transform:translate(6%,4%)}70%{transform:translate(0,6%)}80%{transform:translate(4%,0)}90%{transform:translate(-2%,4%)}100%{transform:translate(0,0)}}
+  @keyframes shardDrift1{0%,100%{transform:translate3d(0,0,0) rotate3d(1,1,0,0deg)}50%{transform:translate3d(18px,-24px,40px) rotate3d(1,1,0,18deg)}}
+  @keyframes shardDrift2{0%,100%{transform:translate3d(0,0,0) rotate3d(0,1,1,0deg)}50%{transform:translate3d(-22px,18px,30px) rotate3d(0,1,1,-22deg)}}
+  @keyframes shardDrift3{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(14px,16px,0) rotate(12deg)}}
+  @keyframes badgeFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-9px) rotate(-2deg)}}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- 3D backdrop ---------- */
+  .scene{position:fixed;inset:0;z-index:0;perspective:1400px;background:radial-gradient(ellipse 90% 60% at 50% -10%, #143b35 0%, transparent 60%),linear-gradient(180deg,#08110f 0%,#0b1715 45%,#091310 100%);overflow:hidden}
+  .spotlight{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(600px circle at var(--mx,50%) var(--my,30%), rgba(143,217,204,.10), transparent 60%);transition:background .15s ease-out}
+  .floor{position:absolute;left:50%;bottom:-30%;width:220%;height:90%;transform:translateX(-50%) rotateX(75deg);background-image:linear-gradient(rgba(111,191,180,.12) 1px, transparent 1px),linear-gradient(90deg, rgba(111,191,180,.12) 1px, transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 75%);-webkit-mask-image:linear-gradient(to top, rgba(0,0,0,.9), transparent 75%);animation:gridDrift 6s linear infinite;opacity:.8}
+  .orb{position:absolute;border-radius:50%;filter:blur(60px);will-change:transform}
+  .orb-1{width:420px;height:420px;left:-120px;top:-80px;background:radial-gradient(circle at 35% 35%, rgba(111,191,180,.45), rgba(13,79,74,.05) 70%);animation:floatA 16s ease-in-out infinite}
+  .orb-2{width:380px;height:380px;right:-100px;top:10%;background:radial-gradient(circle at 60% 40%, rgba(212,200,150,.28), rgba(13,79,74,.03) 70%);animation:floatB 19s ease-in-out infinite}
+  .orb-3{width:320px;height:320px;left:8%;bottom:-140px;background:radial-gradient(circle at 50% 50%, rgba(74,157,107,.32), transparent 70%);animation:floatC 14s ease-in-out infinite}
+  .orb-4{width:260px;height:260px;right:6%;bottom:-100px;background:radial-gradient(circle, rgba(111,191,180,.22), transparent 70%);animation:floatA 21s ease-in-out infinite reverse}
+  .ring3d{position:absolute;top:50%;left:50%;width:760px;height:760px;margin:-380px 0 0 -380px;transform-style:preserve-3d;pointer-events:none;opacity:.35}
+  .ring3d span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(111,191,180,.35)}
+  .ring3d span:nth-child(1){animation:ringSpin 38s linear infinite}
+  .ring3d span:nth-child(2){inset:60px;border-color:rgba(212,200,150,.25);animation:ringSpinRev 46s linear infinite}
+  .ring3d span:nth-child(3){inset:130px;border-color:rgba(111,191,180,.18);animation:ringSpin 54s linear infinite}
+  .shard{position:absolute;border-radius:18px;backdrop-filter:blur(6px);background:linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.14);box-shadow:0 20px 50px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);transform-style:preserve-3d}
+  .shard-1{width:120px;height:120px;left:9%;top:18%;transform:rotate3d(1,1,0,18deg);animation:shardDrift1 13s ease-in-out infinite}
+  .shard-2{width:84px;height:84px;right:11%;top:58%;transform:rotate3d(0,1,1,-16deg);animation:shardDrift2 17s ease-in-out infinite}
+  .shard-3{width:60px;height:60px;border-radius:14px;right:18%;top:14%;animation:shardDrift3 11s ease-in-out infinite}
+  .shard-4{width:46px;height:46px;border-radius:12px;left:14%;bottom:16%;animation:shardDrift2 15s ease-in-out infinite reverse}
+  .grain{position:absolute;inset:-50%;z-index:2;opacity:.04;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grainShift .6s steps(2) infinite}
+  .vignette{position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, rgba(6,12,10,.7) 100%)}
+
+  /* ---------- layout ---------- */
+  .page{position:relative;z-index:3;height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 20px}
+  .stage{perspective:1600px;position:relative}
+  .floating-badge{position:absolute;top:-18px;right:-22px;z-index:6;display:flex;align-items:center;gap:6px;background:linear-gradient(150deg,#16786f,#0a3a36);color:#d8f3ec;font-size:11px;font-weight:600;letter-spacing:.02em;padding:7px 12px 7px 9px;border-radius:30px;box-shadow:0 14px 30px -10px rgba(13,79,74,.65), inset 0 1px 0 rgba(255,255,255,.25);animation:badgeFloat 5s ease-in-out infinite;border:1px solid rgba(255,255,255,.18)}
+  .floating-badge .dot{width:6px;height:6px;border-radius:50%;background:#7ce0c5;box-shadow:0 0 8px rgba(124,224,197,.9)}
+  .card{width:100%;max-width:760px;height:min(840px,calc(100vh - 64px));display:flex;flex-direction:column;background:rgba(253,253,251,.97);border:1px solid rgba(255,255,255,.5);border-radius:22px;overflow:hidden;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 1px 1px rgba(255,255,255,.5) inset, 0 30px 80px -20px rgba(0,0,0,.55), 0 10px 30px -12px rgba(13,79,74,.35)}
+  .card-sheen{position:absolute;inset:0;pointer-events:none;z-index:5;background:linear-gradient(125deg, rgba(255,255,255,.16) 0%, transparent 30%, transparent 70%, rgba(13,79,74,.05) 100%);mix-blend-mode:overlay}
+  .card-edge-glow{position:absolute;inset:-1px;border-radius:23px;z-index:-1;pointer-events:none;background:linear-gradient(135deg, rgba(143,217,204,.55), rgba(212,200,150,.25), rgba(143,217,204,.0));filter:blur(1px);opacity:.7}
+
+  header{position:relative;display:flex;align-items:center;gap:14px;padding:22px 26px;border-bottom:1px solid #ecebe3;background:linear-gradient(180deg,#ffffff, #fdfdfb)}
+  .logo{width:44px;height:44px;border-radius:13px;flex-shrink:0;position:relative;background:linear-gradient(145deg,#11645d,#0a3a36);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px -6px rgba(13,79,74,.55), inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 4px rgba(0,0,0,.25)}
+  .logo::after{content:"";position:absolute;inset:0;border-radius:13px;background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%)}
+  .logo-ring{width:17px;height:17px;border:2.5px solid #8fd9cc;border-radius:50%;border-top-color:transparent;transform:rotate(45deg);animation:glowPulse 3s ease-in-out infinite;filter:drop-shadow(0 0 4px rgba(143,217,204,.7))}
+  .header-title-row{display:flex;align-items:center;gap:9px}
+  h1{font-size:17px;font-weight:700;color:#1c1b16;letter-spacing:-.01em}
+  .online-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:#3f7d59;background:#eaf3ec;padding:3px 8px;border-radius:20px}
+  .online-dot{width:6px;height:6px;border-radius:50%;background:#4a9d6b;box-shadow:0 0 0 0 rgba(74,157,107,.5);animation:glowPulse 2s ease-in-out infinite}
+  .subtitle{font-size:12.5px;color:#8c897c;margin-top:2px}
+
+  #qhse-scroll::-webkit-scrollbar{width:8px}
+  #qhse-scroll::-webkit-scrollbar-thumb{background:#d8d6cd;border-radius:8px}
+  #qhse-scroll::-webkit-scrollbar-track{background:transparent}
+  #qhse-scroll{flex:1;overflow-y:auto;padding:26px;position:relative;z-index:2}
+
+  .empty-state{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 12px}
+  .empty-heading{font-family:'Newsreader',serif;font-weight:500;font-size:30px;line-height:1.2;color:#1f1e17;max-width:400px;letter-spacing:-.015em}
+  .empty-sub{font-size:13.5px;color:#9a978a;margin-top:13px;max-width:340px;line-height:1.5}
+  .suggestions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;max-width:480px}
+  .qhse-suggestion-btn{font-family:inherit;font-size:13px;color:#3b3a31;background:#f4f3ec;border:1px solid #e7e5da;border-radius:10px;padding:9px 14px;cursor:pointer;transition:all .15s;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+  .qhse-suggestion-btn:hover{background:#ecebe1;border-color:#d8d6c9;transform:translateY(-1px);box-shadow:0 4px 10px -4px rgba(13,79,74,.25)}
+
+  .msg-row{display:flex;animation:qhseRise .25s ease both}
+  .justify-start{justify-content:flex-start}
+  .justify-end{justify-content:flex-end}
+  .bubble{max-width:80%;padding:12px 16px}
+  .user-bubble{background:linear-gradient(150deg,#11645d,#0a3a36);color:#f3f7f5;border-radius:16px 16px 4px 16px;box-shadow:0 6px 14px -8px rgba(13,79,74,.6)}
+  .bot-bubble{background:#f4f3ec;color:#24231c;border:1px solid #ecebe1;border-radius:16px 16px 16px 4px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset}
+  .bubble p{white-space:pre-wrap;line-height:1.55;font-size:14.5px}
+  .sources-row{margin-top:10px;padding-top:9px;border-top:1px solid #eceadf;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .sources-label{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a9a597}
+  .source-chip{font-size:11.5px;color:#5c5a4e;background:#f1f0e7;border:1px solid #e5e3d8;border-radius:6px;padding:2px 8px}
+
+  .loading-row{align-self:flex-start;display:flex;gap:5px;align-items:center;background:#f4f3ec;border:1px solid #ecebe1;border-radius:14px 14px 14px 4px;padding:13px 16px}
+  .loading-dot{width:7px;height:7px;border-radius:50%;background:#9b9889;animation:qhseDot 1.2s infinite}
+  .loading-dot:nth-child(2){animation-delay:.2s}
+  .loading-dot:nth-child(3){animation-delay:.4s}
+
+  .input-area{position:relative;z-index:2;padding:16px 22px 20px;border-top:1px solid #ecebe3;background:linear-gradient(0deg,#fdfdfb,#ffffff)}
+  form{display:flex;align-items:flex-end;gap:10px;background:#f4f3ec;border:1px solid #e3e1d6;border-radius:16px;padding:7px 7px 7px 16px;transition:border-color .15s, box-shadow .15s}
+  form:focus-within{border-color:#0d4f4a;box-shadow:0 0 0 3px rgba(13,79,74,.1)}
+  input[type="text"]{flex:1;border:none;background:transparent;outline:none;font-family:inherit;font-size:14.5px;color:#23221b;padding:9px 0}
+  .qhse-send-btn{flex-shrink:0;width:40px;height:40px;border:none;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;transition:all .15s;background:linear-gradient(150deg,#11645d,#0a3a36);cursor:pointer;box-shadow:0 6px 14px -8px rgba(13,79,74,.6)}
+  .qhse-send-btn:hover:not(:disabled){transform:translateY(-1px) scale(1.03)}
+  .qhse-send-btn:disabled{background:#cdcbbf;cursor:default;box-shadow:none}
+  .disclaimer{font-size:11px;color:#b3b0a3;text-align:center;margin-top:11px}
+
+  /* ---------- login screen ---------- */
+  .login-view{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 32px}
+  .login-heading{font-family:'Newsreader',serif;font-weight:500;font-size:26px;color:#1f1e17;letter-spacing:-.01em;margin-bottom:6px;text-align:center}
+  .login-sub{font-size:13px;color:#9a978a;margin-bottom:28px;text-align:center;max-width:340px;line-height:1.5}
+  .login-form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:14px}
+  .login-field label{display:block;font-size:12px;font-weight:600;color:#5c5a4e;margin-bottom:6px;letter-spacing:.01em}
+  .login-field input{width:100%;border:1px solid #e3e1d6;background:#f9f8f4;border-radius:10px;padding:11px 13px;font-family:inherit;font-size:14px;color:#23221b;outline:none;transition:border-color .15s, box-shadow .15s}
+  .login-field input:focus{border-color:#0d4f4a;box-shadow:0 0 0 3px rgba(13,79,74,.1)}
+  .login-submit{margin-top:6px;background:linear-gradient(150deg,#11645d,#0a3a36);color:#fff;border:none;border-radius:10px;padding:12px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .15s;box-shadow:0 6px 14px -8px rgba(13,79,74,.6)}
+  .login-submit:hover:not(:disabled){transform:translateY(-1px)}
+  .login-submit:disabled{opacity:.6;cursor:default}
+  .login-error{font-size:12.5px;color:#b5453a;background:#fbeae8;border:1px solid #f3d4d0;border-radius:8px;padding:9px 12px;text-align:center}
+
+  .user-chip{display:flex;align-items:center;gap:8px;font-size:12px;color:#5c5a4e}
+  .user-chip .avatar{width:26px;height:26px;border-radius:50%;background:linear-gradient(150deg,#11645d,#0a3a36);color:#e7f3f0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+  .user-chip .role-badge{font-size:10px;color:#3f7d59;background:#eaf3ec;padding:2px 7px;border-radius:20px;font-weight:600;text-transform:capitalize}
+  .logout-btn{background:none;border:none;color:#a9a597;font-size:12px;cursor:pointer;padding:4px 6px;font-family:inherit;text-decoration:underline}
+  .logout-btn:hover{color:#5c5a4e}
+
+  /* ---------- ADMIN UPLOAD PANEL ---------- */
+  .admin-bar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:10px 22px;
+    background:linear-gradient(90deg,#f0faf7,#f7f9f4);
+    border-bottom:1px solid #d8ede8;
+    animation:slideDown .2s ease both;
+  }
+  .admin-bar-label{
+    display:flex;align-items:center;gap:7px;
+    font-size:11.5px;font-weight:700;color:#0d4f4a;letter-spacing:.04em;text-transform:uppercase;
+  }
+  .admin-bar-label svg{opacity:.7}
+  .upload-toggle-btn{
+    display:flex;align-items:center;gap:6px;
+    background:linear-gradient(150deg,#11645d,#0a3a36);
+    color:#e7f3f0;border:none;border-radius:8px;
+    padding:6px 12px;font-family:inherit;font-size:12px;font-weight:600;
+    cursor:pointer;transition:all .15s;
+    box-shadow:0 4px 10px -6px rgba(13,79,74,.6);
+  }
+  .upload-toggle-btn:hover{transform:translateY(-1px)}
+
+  .upload-panel{
+    padding:18px 22px;
+    background:#f7faf9;
+    border-bottom:1px solid #d8ede8;
+    animation:slideDown .2s ease both;
+  }
+  .upload-panel-title{font-size:12px;font-weight:700;color:#0d4f4a;letter-spacing:.04em;text-transform:uppercase;margin-bottom:14px}
+  .upload-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+  .upload-field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:160px}
+  .upload-field label{font-size:11.5px;font-weight:600;color:#5c5a4e;letter-spacing:.01em}
+  .upload-field input[type="file"]{
+    font-family:inherit;font-size:12.5px;color:#3b3a31;
+    background:#fff;border:1px solid #dddbd0;border-radius:8px;
+    padding:7px 10px;cursor:pointer;outline:none;
+  }
+  .upload-field select{
+    font-family:inherit;font-size:13px;color:#23221b;
+    background:#fff;border:1px solid #dddbd0;border-radius:8px;
+    padding:9px 10px;outline:none;cursor:pointer;
+    transition:border-color .15s,box-shadow .15s;
+  }
+  .upload-field select:focus{border-color:#0d4f4a;box-shadow:0 0 0 3px rgba(13,79,74,.1)}
+  .upload-submit-btn{
+    flex-shrink:0;
+    background:linear-gradient(150deg,#11645d,#0a3a36);
+    color:#fff;border:none;border-radius:9px;
+    padding:10px 18px;font-family:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;transition:all .15s;
+    box-shadow:0 6px 14px -8px rgba(13,79,74,.6);
+    white-space:nowrap;
+  }
+  .upload-submit-btn:hover:not(:disabled){transform:translateY(-1px)}
+  .upload-submit-btn:disabled{opacity:.5;cursor:default}
+  .upload-status{
+    margin-top:10px;font-size:12.5px;border-radius:8px;padding:8px 12px;
+  }
+  .upload-status.success{color:#1e6b44;background:#e6f5ed;border:1px solid #b8dfc9}
+  .upload-status.error{color:#b5453a;background:#fbeae8;border:1px solid #f3d4d0}
+  .upload-status.loading{color:#5c7a6e;background:#edf4f2;border:1px solid #c8ddd9}
+
+  /* ---------- AI SUGGESTION BADGE ---------- */
+  .ai-suggestion{
+    margin-top:6px;font-size:11.5px;border-radius:7px;padding:7px 10px;
+    display:flex;align-items:flex-start;gap:6px;line-height:1.4;
+  }
+  .ai-suggestion.loading{color:#5c7a6e;background:#edf4f2;border:1px solid #c8ddd9}
+  .ai-suggestion.done{color:#1e6b44;background:#e6f5ed;border:1px solid #b8dfc9}
+  .ai-suggestion.warn{color:#7a5c1e;background:#fdf6e3;border:1px solid #e8d98e}
+  .ai-suggestion .ai-icon{flex-shrink:0;font-size:13px}
+
+  /* ---------- MIC BUTTON ---------- */
+  .qhse-mic-btn{
+    flex-shrink:0;width:38px;height:38px;border-radius:50%;
+    background:transparent;border:1.5px solid #c8d9d6;
+    color:#5c7a6e;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .15s;
+  }
+  .qhse-mic-btn:hover{background:#edf4f2;border-color:#0d4f4a;color:#0d4f4a}
+  .qhse-mic-btn.listening{
+    background:linear-gradient(150deg,#11645d,#0a3a36);
+    border-color:transparent;color:#fff;
+    animation:micPulse .8s ease-in-out infinite alternate;
+  }
+  .qhse-mic-btn:disabled{opacity:.4;cursor:default}
+  @keyframes micPulse{from{box-shadow:0 0 0 0 rgba(17,100,93,.5)}to{box-shadow:0 0 0 8px rgba(17,100,93,0)}}
+
+  /* Speaker toggle in header */
+  .tts-toggle-btn{
+    flex-shrink:0;width:32px;height:32px;border-radius:50%;
+    background:transparent;border:1.5px solid #c8d9d6;
+    color:#5c7a6e;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .15s;margin-right:8px;
+  }
+  .tts-toggle-btn:hover{background:#edf4f2;border-color:#0d4f4a;color:#0d4f4a}
+  .tts-toggle-btn.active{
+    background:linear-gradient(150deg,#11645d,#0a3a36);
+    border-color:transparent;color:#fff;
+  }
+
+  /* + action button */
+  .qhse-plus-btn{
+    flex-shrink:0;width:38px;height:38px;border-radius:50%;
+    background:transparent;border:1.5px solid #c8d9d6;
+    color:#5c7a6e;cursor:pointer;font-size:22px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:all .15s;position:relative;
+  }
+  .qhse-plus-btn:hover{background:#edf4f2;border-color:#0d4f4a;color:#0d4f4a}
+  .plus-dropdown{
+    position:absolute;bottom:46px;left:0;
+    background:#1a2e2b;border:1px solid #2a4a44;border-radius:10px;
+    box-shadow:0 8px 24px rgba(0,0,0,.4);min-width:180px;
+    padding:6px 0;z-index:200;display:none;
+  }
+  .plus-dropdown.open{display:block}
+  .plus-dropdown button{
+    width:100%;text-align:left;background:none;border:none;
+    color:#d1faf5;padding:10px 16px;cursor:pointer;font-size:13px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .plus-dropdown button:hover{background:#0d3530}
+
+  /* Report modal */
+  .report-modal-overlay{
+    display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);
+    z-index:500;align-items:center;justify-content:center;padding:16px;
+  }
+  .report-modal-overlay.open{display:flex}
+  .report-modal{
+    background:#111827;border:1px solid #1f3a35;border-radius:14px;
+    width:100%;max-width:500px;padding:28px;
+    box-shadow:0 25px 50px rgba(0,0,0,.6);
+  }
+  .report-modal h3{margin:0 0 6px;color:#e5e7eb;font-size:17px}
+  .report-modal p{margin:0 0 18px;color:#6b7280;font-size:13px}
+  .report-modal input,.report-modal textarea{
+    width:100%;background:#1f2937;border:1px solid #374151;
+    border-radius:8px;padding:10px 12px;color:#f3f4f6;font-size:13px;
+    font-family:inherit;resize:vertical;
+  }
+  .report-modal textarea{min-height:90px}
+  .report-modal label{display:block;font-size:12px;color:#9ca3af;margin-bottom:5px}
+  .report-modal .modal-actions{display:flex;gap:8px;margin-top:16px}
+  .report-modal .btn-generate{
+    flex:1;background:#0d4f4a;color:#fff;border:none;
+    padding:10px;border-radius:8px;cursor:pointer;font-weight:600;font-size:13px;
+  }
+  .report-modal .btn-generate:disabled{opacity:.5;cursor:default}
+  .report-modal .btn-cancel{
+    background:#374151;color:#d1d5db;border:none;
+    padding:10px 16px;border-radius:8px;cursor:pointer;font-size:13px;
+  }
+  .report-status{margin-top:10px;font-size:12px;text-align:center;min-height:18px}
+
+  @media (max-width:560px){
+    .ring3d,.shard,.floating-badge{display:none}
+    .upload-row{flex-direction:column}
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="orb orb-4"></div>
+  <div class="ring3d"><span></span><span></span><span></span></div>
+  <div class="shard shard-1"></div>
+  <div class="shard shard-2"></div>
+  <div class="shard shard-3"></div>
+  <div class="shard shard-4"></div>
+  <div class="floor"></div>
+  <div class="spotlight" id="spotlight"></div>
+  <div class="grain"></div>
+  <div class="vignette"></div>
+</div>
+
+<div class="page">
+  <div class="stage">
+    <div class="floating-badge"><span class="dot"></span>AI-powered compliance</div>
+    <div class="card" id="qhse-card">
+      <div class="card-edge-glow"></div>
+      <div class="card-sheen"></div>
+
+      <header>
+        <div class="logo"><div class="logo-ring"></div></div>
+        <div style="flex:1;min-width:0">
+          <div class="header-title-row">
+            <h1>QHSE Assistant</h1>
+            <span class="online-badge"><span class="online-dot"></span>Online</span>
+          </div>
+          <p class="subtitle">Quality · Health · Safety · Environment</p>
+        </div>
+        <div id="user-area"></div>
+      </header>
+
+      <!-- ADMIN ONLY: top bar + collapsible upload panel -->
+      <div id="admin-bar" style="display:none" class="admin-bar">
+        <span class="admin-bar-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0d4f4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Admin Console
+        </span>
+        <button class="upload-toggle-btn" id="upload-toggle-btn" type="button">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Document
+        </button>
+        <button class="upload-toggle-btn" id="manage-users-btn" type="button" onclick="openUserManager()" style="margin-left:6px">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Manage Users
+        </button>
+      </div>
+
+      <div id="upload-panel" style="display:none" class="upload-panel">
+        <p class="upload-panel-title">Upload & Classify Document</p>
+        <div class="upload-row">
+          <div class="upload-field">
+            <label>File (PDF, DOCX, TXT, XLSX)</label>
+            <input type="file" id="upload-file" accept=".pdf,.docx,.txt,.xlsx" />
+          </div>
+          <div class="upload-field" style="max-width:230px">
+            <label>Who should see this?</label>
+            <select id="upload-access-level">
+              <option value="">— Select department —</option>
+              <option value="public">Everyone · Public &amp; Client-facing</option>
+              <option value="internal_hse">HSE Team · Audits, Incidents, Compliance</option>
+              <option value="internal_operations">Operations Team · SOPs, Equipment</option>
+              <option value="internal_procurement">Procurement Team · Vendors, Purchase Orders</option>
+              <option value="internal_sales">Sales Team · Orders, Invoices</option>
+              <option value="confidential">Management Only · Payroll, Confidential</option>
+            </select>
+            <div id="ai-suggestion" style="display:none" class="ai-suggestion"></div>
+          </div>
+          <button class="upload-submit-btn" id="upload-submit-btn" type="button" disabled>Ingest</button>
+        </div>
+        <div id="upload-status" style="display:none" class="upload-status"></div>
+      </div>
+
+      <!-- LOGIN VIEW -->
+      <div id="login-view" class="login-view" style="display:none">
+        <p class="login-heading">Welcome back</p>
+        <p class="login-sub">Sign in with your work email to access the QHSE Assistant.</p>
+        <form id="login-form" class="login-form">
+          <div class="login-field">
+            <label for="login-email">Email</label>
+            <input id="login-email" type="email" autocomplete="username" required />
+          </div>
+          <div class="login-field">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" autocomplete="current-password" required />
+          </div>
+          <div id="login-error" class="login-error" style="display:none"></div>
+          <button id="login-submit" type="submit" class="login-submit">Sign in</button>
+        </form>
+      </div>
+
+      <div id="qhse-scroll" style="display:none"></div>
+
+      <div id="input-area" class="input-area" style="display:none">
+        <form id="chat-form">
+          <input id="question-input" type="text" placeholder="Ask a question about your documents…" autocomplete="off" />
+          <div style="position:relative;flex-shrink:0">
+            <button id="plus-btn" type="button" class="qhse-plus-btn" title="More actions">+</button>
+            <div class="plus-dropdown" id="plus-dropdown">
+              <button type="button" onclick="openReportModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                Generate Report
+              </button>
+            </div>
+          </div>
+          <button id="mic-btn" type="button" class="qhse-mic-btn" title="Speak your question">
+            <svg id="mic-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </button>
+          <button id="send-btn" type="submit" class="qhse-send-btn" disabled>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+          </button>
+        </form>
+        <p class="disclaimer">Responses are generated from your indexed documents and may require verification.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const ASK_URL    = "/ask";
+  const LOGIN_URL  = "/login";
+  const UPLOAD_URL = "/api/upload";
+
+  const scrollEl    = document.getElementById("qhse-scroll");
+  const inputArea   = document.getElementById("input-area");
+  const form        = document.getElementById("chat-form");
+  const input       = document.getElementById("question-input");
+  const sendBtn     = document.getElementById("send-btn");
+  const card        = document.getElementById("qhse-card");
+  const stage       = document.querySelector(".stage");
+  const scene       = document.getElementById("scene");
+  const userArea    = document.getElementById("user-area");
+
+  const loginView   = document.getElementById("login-view");
+  const loginForm   = document.getElementById("login-form");
+  const loginEmail  = document.getElementById("login-email");
+  const loginPass   = document.getElementById("login-password");
+  const loginError  = document.getElementById("login-error");
+  const loginSubmit = document.getElementById("login-submit");
+
+  // Admin UI elements
+  const adminBar       = document.getElementById("admin-bar");
+  const uploadToggle   = document.getElementById("upload-toggle-btn");
+  const uploadPanel    = document.getElementById("upload-panel");
+  const uploadFile     = document.getElementById("upload-file");
+  const uploadLevel    = document.getElementById("upload-access-level");
+  const uploadBtn      = document.getElementById("upload-submit-btn");
+  const uploadStatus   = document.getElementById("upload-status");
+
+  let messages = [];
+  let loading  = false;
+  let session  = null; // { token, role, name, features }
+
+  // ── Microphone / Speech-to-Text ───────────────────────────────────
+  const micBtn  = document.getElementById("mic-btn");
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    // Browser doesn't support Web Speech API — hide the button gracefully
+    micBtn.style.display = "none";
+  } else {
+    const recognition = new SpeechRecognition();
+    recognition.lang        = "en-US";   // change to e.g. "ar-AE" for Arabic
+    recognition.continuous  = false;     // stop after first pause
+    recognition.interimResults = true;   // show partial results while speaking
+
+    let isListening = false;
+
+    micBtn.addEventListener("click", () => {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    });
+
+    recognition.addEventListener("start", () => {
+      isListening = true;
+      micBtn.classList.add("listening");
+      micBtn.title = "Listening… click to stop";
+      input.placeholder = "Listening…";
+    });
+
+    recognition.addEventListener("result", e => {
+      // Show partial transcript in the input box as user speaks
+      const transcript = Array.from(e.results)
+        .map(r => r[0].transcript)
+        .join("");
+      input.value = transcript;
+      sendBtn.disabled = !input.value.trim();
+    });
+
+    recognition.addEventListener("end", () => {
+      isListening = false;
+      micBtn.classList.remove("listening");
+      micBtn.title = "Speak your question";
+      input.placeholder = "Ask a question about your documents…";
+      // Auto-send if something was transcribed
+      if (input.value.trim()) {
+        send(input.value.trim());
+        input.value = "";
+        sendBtn.disabled = true;
+      }
+    });
+
+    recognition.addEventListener("error", e => {
+      isListening = false;
+      micBtn.classList.remove("listening");
+      micBtn.title = "Speak your question";
+      input.placeholder = "Ask a question about your documents…";
+      if (e.error !== "no-speech") {
+        // Show a brief inline note for real errors (e.g. mic blocked)
+        input.placeholder = "Mic error: " + e.error + " — try typing instead";
+        setTimeout(() => { input.placeholder = "Ask a question about your documents…"; }, 3000);
+      }
+    });
+  }
+
+  // ── Session helpers ───────────────────────────────────────────────
+  function loadSession() {
+    try { return JSON.parse(localStorage.getItem("qhse_session")); } catch { return null; }
+  }
+  function saveSession(s) { session = s; localStorage.setItem("qhse_session", JSON.stringify(s)); }
+  function can(feature) { return session && Array.isArray(session.features) && session.features.includes(feature); }
+  function clearSession() { session = null; localStorage.removeItem("qhse_session"); }
+  function initials(name) { return (name||"?").split(" ").map(p=>p[0]).slice(0,2).join("").toUpperCase(); }
+
+  // ── Role-based UI (Adempiere-style server-issued feature list) ───────
+  // session.features is set by /login from ad_role_ui_access in the DB.
+  // No feature is ever rendered unless the server explicitly granted it —
+  // client-side role strings are never used to make visibility decisions.
+  function applyRoleUI() {
+    const showUpload = can("upload_panel");
+    adminBar.style.display = showUpload ? "flex" : "none";
+    if (!showUpload) uploadPanel.style.display = "none";
+  }
+
+  // ── Upload panel toggle (admin only) ─────────────────────────────
+  let uploadOpen = false;
+  uploadToggle.addEventListener("click", () => {
+    uploadOpen = !uploadOpen;
+    uploadPanel.style.display = uploadOpen ? "block" : "none";
+    uploadToggle.textContent = uploadOpen ? "✕  Close" : "⬆  Upload Document";
+    if (!uploadOpen) clearUploadStatus();
+  });
+
+  const aiSuggestion = document.getElementById("ai-suggestion");
+
+  function checkUploadReady() {
+    uploadBtn.disabled = !(uploadFile.files.length && uploadLevel.value);
+  }
+
+  function showSuggestion(state, icon, text) {
+    aiSuggestion.className = "ai-suggestion " + state;
+    aiSuggestion.innerHTML = `<span class="ai-icon">${icon}</span><span>${text}</span>`;
+    aiSuggestion.style.display = "flex";
+  }
+
+  // On file select: send to /api/classify and pre-fill the dropdown
+  uploadFile.addEventListener("change", () => {
+    checkUploadReady();
+    if (!uploadFile.files.length || !session) return;
+
+    showSuggestion("loading", "✦", "Analysing document…");
+    uploadLevel.value = "";
+    uploadBtn.disabled = true;
+
+    const fd = new FormData();
+    fd.append("file", uploadFile.files[0]);
+
+    fetch("/api/classify", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + session.token },
+      body: fd
+    })
+      .then(r => r.json())
+      .then(data => {
+        const tierLabels = {
+          "public":               "Everyone · Public & Client-facing",
+          "internal_hse":         "HSE Team · Audits, Incidents, Compliance",
+          "internal_operations":  "Operations Team · SOPs, Equipment",
+          "internal_procurement": "Procurement Team · Vendors, Purchase Orders",
+          "internal_sales":       "Sales Team · Orders, Invoices",
+          "confidential":         "Management Only · Payroll, Confidential",
+        };
+        const tier = data.suggested_tier;
+        uploadLevel.value = tier;
+        const label = tierLabels[tier] || tier;
+        const isDefault = data.reason && data.reason.toLowerCase().includes("default");
+        showSuggestion(
+          isDefault ? "warn" : "done",
+          isDefault ? "⚠" : "✦ AI",
+          `Suggested: <strong>${label}</strong><br><span style="opacity:.8">${data.reason}</span>`
+        );
+        // Use innerHTML for the reason text
+        aiSuggestion.querySelector("span:last-child").innerHTML =
+          `Suggested: <strong>${label}</strong><br><span style="opacity:.75;font-size:11px">${data.reason}</span>`;
+        checkUploadReady();
+      })
+      .catch(() => {
+        showSuggestion("warn", "⚠", "Could not auto-classify — please select a department manually.");
+        checkUploadReady();
+      });
+  });
+
+  uploadLevel.addEventListener("change", checkUploadReady);
+
+  function setUploadStatus(msg, type) {
+    uploadStatus.textContent = msg;
+    uploadStatus.className = "upload-status " + type;
+    uploadStatus.style.display = "block";
+  }
+  function clearUploadStatus() {
+    uploadStatus.style.display = "none";
+    uploadStatus.textContent = "";
+    uploadFile.value = "";
+    uploadLevel.value = "";
+    uploadBtn.disabled = true;
+    aiSuggestion.style.display = "none";
+  }
+
+  uploadBtn.addEventListener("click", () => {
+    if (!uploadFile.files.length || !uploadLevel.value || !session) return;
+    const fd = new FormData();
+    fd.append("file", uploadFile.files[0]);
+    fd.append("access_level", uploadLevel.value);
+    uploadBtn.disabled = true;
+    setUploadStatus("Uploading and ingesting document…", "loading");
+
+    fetch(UPLOAD_URL, {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + session.token },
+      body: fd
+    })
+      .then(async r => {
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.detail || "Upload failed");
+        return data;
+      })
+      .then(data => {
+        setUploadStatus("✓ Document ingested successfully: " + (data.filename || uploadFile.files[0].name), "success");
+        uploadFile.value = "";
+        uploadLevel.value = "";
+        uploadBtn.disabled = true;
+      })
+      .catch(err => {
+        setUploadStatus("✗ " + (err.message || "Upload failed. Try again."), "error");
+        uploadBtn.disabled = false;
+      });
+  });
+
+  // ── User area (header chip) ───────────────────────────────────────
+  function renderUserArea() {
+    if (!session) { userArea.innerHTML = ""; return; }
+    userArea.innerHTML = `
+      <div class="user-chip">
+        <button class="tts-toggle-btn" id="tts-btn" title="Toggle voice responses">
+          <svg id="tts-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        </button>
+        <span class="avatar">${initials(session.name)}</span>
+        <div>
+          <div>${session.name}</div>
+          <span class="role-badge">${session.role.replace(/_/g," ")}</span>
+        </div>
+        <button class="logout-btn" id="logout-btn" type="button">Sign out</button>
+      </div>`;
+    document.getElementById("logout-btn").addEventListener("click", logout);
+    document.getElementById("tts-btn").addEventListener("click", toggleTTS);
+  }
+
+  // ── View switching ────────────────────────────────────────────────
+  function showLoggedOut() {
+    loginView.style.display  = "flex";
+    scrollEl.style.display   = "none";
+    inputArea.style.display  = "none";
+    adminBar.style.display   = "none";
+    uploadPanel.style.display= "none";
+    renderUserArea();
+  }
+
+  function showLoggedIn() {
+    loginView.style.display = "none";
+    scrollEl.style.display  = "block";
+    inputArea.style.display = "block";
+    renderUserArea();
+    applyRoleUI();   // ← role-based panels rendered here
+    render();
+  }
+
+  function logout() {
+    clearSession();
+    messages = [];
+    uploadOpen = false;
+    showLoggedOut();
+  }
+
+  // ── Login ─────────────────────────────────────────────────────────
+  function login(email, password) {
+    loginError.style.display = "none";
+    loginSubmit.disabled = true;
+    loginSubmit.textContent = "Signing in…";
+
+    fetch(LOGIN_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({email, password})
+    })
+      .then(async r => {
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.detail || "Login failed");
+        return data;
+      })
+      .then(data => {
+        saveSession({token:data.token, role:data.role, name:data.name, features:data.features||[]});
+        loginPass.value = "";
+        showLoggedIn();
+      })
+      .catch(err => {
+        loginError.textContent = err.message || "Invalid email or password.";
+        loginError.style.display = "block";
+      })
+      .finally(() => {
+        loginSubmit.disabled = false;
+        loginSubmit.textContent = "Sign in";
+      });
+  }
+
+  loginForm.addEventListener("submit", e => {
+    e.preventDefault();
+    login(loginEmail.value.trim(), loginPass.value);
+  });
+
+  // ── Chat rendering ────────────────────────────────────────────────
+  const suggestions = [
+    "What PPE is required on site?",
+    "Summarize the latest incident report",
+    "Show me our environmental policy"
+  ];
+
+  function render() {
+    scrollEl.innerHTML = "";
+    if (messages.length === 0 && !loading) {
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.innerHTML = `
+        <p class="empty-heading">How can I help with your QHSE documents today?</p>
+        <p class="empty-sub">Ask about policies, procedures, incident reports, or compliance requirements.</p>
+        ${can("suggested_questions") ? '<div class="suggestions"></div>' : ""}`;
+      if (can("suggested_questions")) {
+        const suggBox = empty.querySelector(".suggestions");
+        suggestions.forEach(label => {
+          const btn = document.createElement("button");
+          btn.className = "qhse-suggestion-btn";
+          btn.textContent = label;
+          btn.onclick = () => send(label);
+          suggBox.appendChild(btn);
+        });
+      }
+      scrollEl.appendChild(empty);
+      return;
+    }
+
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:flex;flex-direction:column;gap:18px";
+
+    messages.forEach(m => {
+      const row = document.createElement("div");
+      row.className = "msg-row " + (m.role === "user" ? "justify-end" : "justify-start");
+      const bubble = document.createElement("div");
+      bubble.className = "bubble " + (m.role === "user" ? "user-bubble" : "bot-bubble");
+      const p = document.createElement("p");
+      p.textContent = m.text;
+      bubble.appendChild(p);
+      if (m.role !== "user" && m.sources && m.sources.length && can("source_citations")) {
+        const srcRow = document.createElement("div");
+        srcRow.className = "sources-row";
+        const label = document.createElement("span");
+        label.className = "sources-label"; label.textContent = "Sources";
+        srcRow.appendChild(label);
+        m.sources.forEach(src => {
+          const chip = document.createElement("span");
+          chip.className = "source-chip"; chip.textContent = src;
+          srcRow.appendChild(chip);
+        });
+        bubble.appendChild(srcRow);
+      }
+      row.appendChild(bubble);
+      wrap.appendChild(row);
+    });
+
+    if (loading) {
+      const lr = document.createElement("div");
+      lr.className = "loading-row";
+      lr.innerHTML = `<span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>`;
+      wrap.appendChild(lr);
+    }
+    scrollEl.appendChild(wrap);
+    scrollEl.scrollTop = scrollEl.scrollHeight;
+  }
+
+  function send(question) {
+    const q = (question || "").trim();
+    if (!q || loading || !session) return;
+    messages.push({role:"user", text:q});
+    input.value = "";
+    sendBtn.disabled = true;
+    loading = true;
+    render();
+
+    fetch(ASK_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.token},
+      body: JSON.stringify({question:q})
+    })
+      .then(async r => {
+        if (r.status === 401) { logout(); throw new Error("Your session expired. Please sign in again."); }
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.detail || "Request failed");
+        return data;
+      })
+      .then(data => {
+        messages.push({role:"bot", text:data.answer, sources:data.sources||[]});
+        loading = false; render();
+        speakText(data.answer);
+      })
+      .catch(err => {
+        if (session) { messages.push({role:"bot", text:err.message||"Something went wrong.", sources:[]}); loading=false; render(); }
+      });
+  }
+
+  input.addEventListener("input", () => { sendBtn.disabled = input.value.trim().length === 0; });
+  form.addEventListener("submit", e => { e.preventDefault(); send(input.value); });
+
+  // ── 3D tilt + spotlight ───────────────────────────────────────────
+  let targetX=0,targetY=0,curX=0,curY=0;
+  const maxTilt=6;
+  window.addEventListener("mousemove", e => {
+    const wx=e.clientX/window.innerWidth, wy=e.clientY/window.innerHeight;
+    scene.style.setProperty("--mx",(wx*100)+"%");
+    scene.style.setProperty("--my",(wy*100)+"%");
+    const r=stage.getBoundingClientRect();
+    const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+    targetX=py*-maxTilt; targetY=px*maxTilt;
+    document.querySelectorAll(".orb,.shard").forEach(el=>{
+      const depth=parseFloat(el.dataset.depth||(el.classList.contains("shard")?18:10));
+      el.style.setProperty("--px",((wx-.5)*depth)+"px");
+      el.style.setProperty("--py",((wy-.5)*depth)+"px");
+    });
+  });
+  stage.addEventListener("mouseleave",()=>{targetX=0;targetY=0;});
+
+  function animateTilt(){
+    if(loginView.style.display==="none"){curX+=(targetX-curX)*.06;curY+=(targetY-curY)*.06;}
+    else{curX=0;curY=0;}
+    card.style.transform=`rotateX(${curX}deg) rotateY(${curY}deg)`;
+    requestAnimationFrame(animateTilt);
+  }
+  animateTilt();
+
+  // ── Boot ──────────────────────────────────────────────────────────
+  session = loadSession();
+  if (session) { showLoggedIn(); } else { showLoggedOut(); }
+
+  // ── Text-to-Speech ───────────────────────────────────────────────
+  let ttsEnabled = false;
+  const synth = window.speechSynthesis;
+  let ttsVoices = [];
+
+  // Voices load asynchronously — populate as soon as they're ready
+  function loadVoices() {
+    ttsVoices = synth.getVoices();
+  }
+  loadVoices();
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = loadVoices;
+  }
+
+  function toggleTTS() {
+    ttsEnabled = !ttsEnabled;
+    const btn = document.getElementById("tts-btn");
+    if (!btn) return;
+    if (ttsEnabled) {
+      btn.classList.add("active");
+      btn.title = "Voice responses ON — click to turn off";
+    } else {
+      btn.classList.remove("active");
+      btn.title = "Toggle voice responses";
+      synth.cancel();
+    }
+  }
+
+  function speakText(text) {
+    if (!ttsEnabled || !synth) return;
+    synth.cancel();
+    const clean = text.replace(/\[.*?\]/g, "").trim();
+    if (!clean) return;
+    const utt = new SpeechSynthesisUtterance(clean);
+    utt.rate  = 1.0;
+    utt.pitch = 1.0;
+    utt.lang  = "en-US";
+    // Pick best available English voice
+    const voices = ttsVoices.length ? ttsVoices : synth.getVoices();
+    const preferred =
+      voices.find(v => v.lang === "en-US" && v.name.includes("Jenny")) ||
+      voices.find(v => v.lang === "en-US" && v.localService) ||
+      voices.find(v => v.lang.startsWith("en-") && v.localService) ||
+      voices.find(v => v.lang.startsWith("en"));
+    if (preferred) utt.voice = preferred;
+    // Small delay ensures cancel() has cleared before new utterance starts
+    setTimeout(() => synth.speak(utt), 100);
+  }
+
+  // ── + Button & Report Modal ──────────────────────────────────────
+  const plusBtn      = document.getElementById('plus-btn');
+  const plusDropdown = document.getElementById('plus-dropdown');
+
+  plusBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    plusDropdown.classList.toggle('open');
+  });
+  document.addEventListener('click', () => plusDropdown.classList.remove('open'));
+
+  function openReportModal() {
+    plusDropdown.classList.remove('open');
+    document.getElementById('report-title').value = '';
+    document.getElementById('report-query').value = '';
+    document.getElementById('report-status').textContent = '';
+    document.getElementById('btn-generate').disabled = false;
+    document.getElementById('btn-generate').textContent = 'Download Report';
+    document.getElementById('report-modal-overlay').classList.add('open');
+    setTimeout(() => document.getElementById('report-title').focus(), 50);
+  }
+
+  function closeReportModal() {
+    document.getElementById('report-modal-overlay').classList.remove('open');
+  }
+
+  async function submitReport() {
+    const title = document.getElementById('report-title').value.trim();
+    const query = document.getElementById('report-query').value.trim();
+    const statusEl = document.getElementById('report-status');
+    const btn = document.getElementById('btn-generate');
+
+    if (!query) { statusEl.style.color='#f87171'; statusEl.textContent = 'Please describe what the report should cover.'; return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Generating…';
+    statusEl.style.color = '#6fbfb4';
+    statusEl.textContent = 'Querying your documents…';
+
+    try {
+      const res = await fetch('/api/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.token },
+        body: JSON.stringify({ title: title || 'QHSE Report', query })
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.detail || 'Report generation failed.');
+      }
+
+      statusEl.textContent = 'Preparing download…';
+      const blob = await res.blob();
+      const url  = URL.createObjectURL(blob);
+      const a    = document.createElement('a');
+      const filename = res.headers.get('content-disposition')?.match(/filename=(.+)/)?.[1] || 'QHSE_Report.docx';
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+
+      statusEl.style.color = '#4ade80';
+      statusEl.textContent = '✅ Report downloaded.';
+      btn.textContent = 'Download Report';
+      btn.disabled = false;
+      setTimeout(closeReportModal, 1500);
+    } catch(e) {
+      statusEl.style.color = '#f87171';
+      statusEl.textContent = '❌ ' + e.message;
+      btn.textContent = 'Download Report';
+      btn.disabled = false;
+    }
+  }
+
+  // ── User Manager ─────────────────────────────────────────────────
+  let allRoles = [];
+
+  async function openUserManager() {
+    document.getElementById('um-modal').style.display = 'flex';
+    await loadRoles();
+    await loadUsers();
+  }
+
+  function closeUserManager() {
+    document.getElementById('um-modal').style.display = 'none';
+    document.getElementById('um-form-area').style.display = 'none';
+  }
+
+  async function loadRoles() {
+    const res = await fetch('/api/admin/roles', { headers: { Authorization: 'Bearer ' + session.token } });
+    allRoles = await res.json();
+  }
+
+  async function loadUsers() {
+    const res = await fetch('/api/admin/users', { headers: { Authorization: 'Bearer ' + session.token } });
+    const users = await res.json();
+    const tbody = document.getElementById('um-tbody');
+    tbody.innerHTML = '';
+    users.forEach(u => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="padding:10px 12px">${escHtml(u.name)}</td>
+        <td style="padding:10px 12px;color:#9ca3af">${escHtml(u.email)}</td>
+        <td style="padding:10px 12px"><span style="background:#1e3a34;color:#6fbfb4;padding:2px 8px;border-radius:20px;font-size:12px">${escHtml(u.role||'—')}</span></td>
+        <td style="padding:10px 12px;white-space:nowrap">
+          <button onclick='editUser(${JSON.stringify(u)})' style="background:#1e3a34;color:#6fbfb4;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px;margin-right:4px">Edit</button>
+          <button onclick="deleteUser(${u.ad_user_id},'${escHtml(u.name)}')" style="background:#3a1e1e;color:#f87171;border:none;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:12px">Delete</button>
+        </td>`;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+  function showUserForm(user) {
+    const area = document.getElementById('um-form-area');
+    const roleOptions = allRoles.map(r => `<option value="${r}" ${user && user.role===r ? 'selected':''}>${r}</option>`).join('');
+    area.innerHTML = `
+      <div style="background:#1a2e2b;border:1px solid #2a4a44;border-radius:10px;padding:20px;margin-top:16px">
+        <h3 style="margin:0 0 14px;color:#e5e7eb;font-size:15px">${user ? 'Edit User' : 'Add New User'}</h3>
+        <input type="hidden" id="um-user-id" value="${user ? user.ad_user_id : ''}">
+        <div style="display:grid;gap:10px">
+          <div><label style="font-size:12px;color:#9ca3af;display:block;margin-bottom:4px">Full Name</label>
+            <input id="um-name" value="${user ? escHtml(user.name) : ''}" placeholder="e.g. John Smith" style="width:100%;background:#111827;border:1px solid #374151;border-radius:6px;padding:8px 10px;color:#f3f4f6;font-size:13px"></div>
+          <div><label style="font-size:12px;color:#9ca3af;display:block;margin-bottom:4px">Email</label>
+            <input id="um-email" value="${user ? escHtml(user.email) : ''}" placeholder="john@company.com" style="width:100%;background:#111827;border:1px solid #374151;border-radius:6px;padding:8px 10px;color:#f3f4f6;font-size:13px"></div>
+          <div><label style="font-size:12px;color:#9ca3af;display:block;margin-bottom:4px">Role</label>
+            <select id="um-role" style="width:100%;background:#111827;border:1px solid #374151;border-radius:6px;padding:8px 10px;color:#f3f4f6;font-size:13px">${roleOptions}</select></div>
+          <div><label style="font-size:12px;color:#9ca3af;display:block;margin-bottom:4px">${user ? 'New Password (leave blank to keep current)' : 'Password'}</label>
+            <input id="um-password" type="password" placeholder="${user ? 'Leave blank to keep current' : 'Enter password'}" style="width:100%;background:#111827;border:1px solid #374151;border-radius:6px;padding:8px 10px;color:#f3f4f6;font-size:13px"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:14px">
+          <button onclick="saveUser()" style="flex:1;background:#0d4f4a;color:#fff;border:none;padding:9px;border-radius:7px;cursor:pointer;font-weight:600;font-size:13px">${user ? 'Save Changes' : 'Create User'}</button>
+          <button onclick="document.getElementById('um-form-area').style.display='none'" style="background:#374151;color:#d1d5db;border:none;padding:9px 16px;border-radius:7px;cursor:pointer;font-size:13px">Cancel</button>
+        </div>
+        <p id="um-form-error" style="color:#f87171;font-size:12px;margin-top:8px;display:none"></p>
+      </div>`;
+    area.style.display = 'block';
+  }
+
+  function editUser(u) { showUserForm(u); }
+
+  function addUser() { showUserForm(null); }
+
+  async function saveUser() {
+    const userId = document.getElementById('um-user-id').value;
+    const body = {
+      name: document.getElementById('um-name').value.trim(),
+      email: document.getElementById('um-email').value.trim(),
+      role: document.getElementById('um-role').value,
+      password: document.getElementById('um-password').value,
+    };
+    const errEl = document.getElementById('um-form-error');
+    if (!body.name || !body.email) { errEl.textContent='Name and email are required.'; errEl.style.display='block'; return; }
+    if (!userId && !body.password) { errEl.textContent='Password is required for new users.'; errEl.style.display='block'; return; }
+    const method = userId ? 'PUT' : 'POST';
+    const url = userId ? `/api/admin/users/${userId}` : '/api/admin/users';
+    const res = await fetch(url, { method, headers: { 'Content-Type':'application/json', Authorization:'Bearer '+session.token }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) { errEl.textContent = data.detail || 'Error saving user.'; errEl.style.display='block'; return; }
+    document.getElementById('um-form-area').style.display = 'none';
+    await loadUsers();
+  }
+
+  async function deleteUser(id, name) {
+    if (!confirm(`Delete user "${name}"? This cannot be undone.`)) return;
+    await fetch(`/api/admin/users/${id}`, { method:'DELETE', headers:{ Authorization:'Bearer '+session.token } });
+    await loadUsers();
+  }
+</script>
+
+<!-- Report Generator Modal -->
+<div class="report-modal-overlay" id="report-modal-overlay">
+  <div class="report-modal">
+    <h3>Generate Report</h3>
+    <p>Describe what you want the report to cover. Only content you have access to will be included.</p>
+    <div style="margin-bottom:12px">
+      <label>Report Title</label>
+      <input id="report-title" type="text" placeholder="e.g. Q2 2026 HSE Incident Summary" />
+    </div>
+    <div>
+      <label>What should the report cover?</label>
+      <textarea id="report-query" placeholder="e.g. Summarise all incidents, risk assessments, and corrective actions from Q2 2026"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-generate" id="btn-generate" onclick="submitReport()">Download Report</button>
+      <button class="btn-cancel" onclick="closeReportModal()">Cancel</button>
+    </div>
+    <p class="report-status" id="report-status"></p>
+  </div>
+</div>
+
+<!-- User Manager Modal -->
+<div id="um-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:1000;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#111827;border:1px solid #1f3a35;border-radius:14px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 25px 50px rgba(0,0,0,0.6)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+      <h2 style="margin:0;color:#e5e7eb;font-size:18px">Manage Users</h2>
+      <button onclick="closeUserManager()" style="background:#1f2937;border:none;color:#9ca3af;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px">✕</button>
+    </div>
+    <button onclick="addUser()" style="background:#0d4f4a;color:#fff;border:none;padding:8px 16px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:600;margin-bottom:14px">+ Add New User</button>
+    <div id="um-form-area" style="display:none"></div>
+    <table style="width:100%;border-collapse:collapse;margin-top:8px">
+      <thead>
+        <tr style="border-bottom:1px solid #1f2937;color:#6b7280;font-size:12px;text-transform:uppercase;letter-spacing:.05em">
+          <th style="padding:8px 12px;text-align:left">Name</th>
+          <th style="padding:8px 12px;text-align:left">Email</th>
+          <th style="padding:8px 12px;text-align:left">Role</th>
+          <th style="padding:8px 12px;text-align:left">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="um-tbody"></tbody>
+    </table>
+  </div>
+</div>
+</body>
+</html>

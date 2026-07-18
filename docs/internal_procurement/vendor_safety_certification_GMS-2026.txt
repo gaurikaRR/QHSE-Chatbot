@@ -1,0 +1,21 @@
+VENDOR SAFETY CERTIFICATION RECORD
+Vendor: Gulf Marine Supplies LLC
+Vendor ID: VEND-0042
+Classification: Internal Use Only — Procurement Department
+Record Updated: 2026-04-15
+
+Certifications on File:
+- ISO 9001:2015 (Quality Management) — Valid until 2027-06-30
+- ISO 45001:2018 (Occupational Health & Safety) — Valid until 2027-03-12
+- Valid Civil Defence Hazardous Goods Transport Permit — Valid until 2026-12-01
+
+Safety Performance History:
+- No reported safety incidents involving this vendor's deliveries in the past 24 months.
+- Last on-site safety assessment conducted 2026-01-20: Result — Approved, no corrective actions required.
+
+Risk Classification: Low Risk
+Approved for: PPE supply, fire safety equipment, general marine hardware
+
+Procurement Notes: Vendor maintains preferred-supplier status. Re-certification review due 2027-01-20.
+
+Distribution: Procurement Department only. Not for external sharing.

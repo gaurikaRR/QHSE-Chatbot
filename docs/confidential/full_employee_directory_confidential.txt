@@ -1,0 +1,41 @@
+FULL EMPLOYEE DIRECTORY (CONFIDENTIAL — INCLUDES PERSONAL DETAILS)
+Classification: CONFIDENTIAL — Admin Access Only
+Contains personal contact information and employment details not for
+general internal distribution.
+
+Employee ID 4471: Rashid Al-Marri
+Personal Email: rashid.almarri.personal@gmail.com
+Mobile: +971-50-555-0001
+Department: Operations | Position: Warehouse Operator
+Date of Joining: 2024-03-12
+Emergency Contact: Aisha Al-Marri (spouse), +971-50-555-0002
+
+Employee ID 3309: Khalid Hassan
+Personal Email: khalid.hassan.personal@gmail.com
+Mobile: +971-50-555-0011
+Department: Operations | Position: Shift Supervisor
+Date of Joining: 2021-07-01
+Emergency Contact: Mona Hassan (sister), +971-50-555-0012
+
+Employee ID 1025: Fatima Al-Mansoori
+Personal Email: fatima.almansoori.personal@gmail.com
+Mobile: +971-50-555-0021
+Department: Sales | Position: Sales Representative
+Date of Joining: 2022-11-15
+Emergency Contact: Saeed Al-Mansoori (father), +971-50-555-0022
+
+Employee ID 2207: Omar Saeed
+Personal Email: omar.saeed.personal@gmail.com
+Mobile: +971-50-555-0031
+Department: Procurement | Position: Procurement Officer
+Date of Joining: 2023-02-20
+Emergency Contact: Lina Saeed (wife), +971-50-555-0032
+
+Employee ID 1: Gaurika Rakhesh R.
+Personal Email: gaurikarakheshr@gmail.com
+Mobile: +971-50-555-0041
+Department: IT / Administration | Position: System Administrator
+Date of Joining: 2026-01-01
+Emergency Contact: N/A
+
+This document must not be distributed outside the admin role.
